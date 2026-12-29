@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#064E3B">
+  <title>KISANDI NHS | Employee Reports Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--forest:#064E3B;--emerald:#10B981;--mint:#D1FAE5;--ink:#10251f;--muted:#6b7d75;--paper:#f5f8f6;--line:#e4ece7;--white:#fff;--shadow:0 18px 50px rgba(6,78,59,.09)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:258px;background:#082f26;color:#d8eee4;padding:26px 18px;display:flex;flex-direction:column;z-index:20;transition:transform .3s ease}.brand{display:flex;align-items:center;gap:12px;padding:0 10px 28px;border-bottom:1px solid rgba(255,255,255,.12)}.brand-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#10b981,#047857);display:grid;place-items:center;color:white;font:800 17px Manrope;box-shadow:0 8px 22px #10b98135}.brand strong{display:block;font:800 13px Manrope;letter-spacing:.04em;color:white}.brand small{display:block;color:#9cc7b4;font-size:10px;margin-top:3px;letter-spacing:.12em}.nav-label{font-size:10px;text-transform:uppercase;letter-spacing:.16em;color:#7fae99;padding:25px 12px 10px}.nav{display:grid;gap:6px}.nav a{color:#b8d4c7;text-decoration:none;padding:12px 13px;border-radius:11px;display:flex;align-items:center;gap:12px;font-size:13px;transition:.2s}.nav a:hover,.nav a.active{background:rgba(16,185,129,.16);color:#fff}.nav a.active{box-shadow:inset 3px 0 var(--emerald)}.nav-icon{width:18px;text-align:center;font-size:16px}.sidebar-bottom{margin-top:auto;padding:16px 12px 4px;border-top:1px solid rgba(255,255,255,.12);font-size:11px;color:#8fb6a4;line-height:1.7}.sidebar-bottom b{color:#dff8eb}.main{margin-left:258px;min-height:100vh}.topbar{height:72px;padding:0 42px;display:flex;align-items:center;justify-content:space-between;background:#ffffffdf;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}.crumb{font-size:12px;color:var(--muted)}.crumb b{color:var(--forest)}.top-actions{display:flex;align-items:center;gap:14px}.period{border:1px solid var(--line);background:white;border-radius:10px;padding:9px 12px;color:var(--forest);font-size:12px}.user-chip{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:700}.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--mint);color:var(--forest);font:800 12px Manrope}.hamburger{display:none;border:0;background:transparent;font-size:23px;color:var(--forest)}.content{max-width:1440px;margin:auto;padding:34px 42px 60px}.hero{position:relative;overflow:hidden;border-radius:24px;background:radial-gradient(circle at 80% 15%,#0f9f72 0,transparent 34%),linear-gradient(115deg,#052e24,#075c43 68%,#087653);color:white;padding:42px 44px;min-height:235px;box-shadow:0 18px 42px #064e3b25}.hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffffff1e;border-radius:50%;width:360px;height:360px;right:4%;top:-230px}.hero:after{width:480px;height:480px;right:-2%;top:-300px}.particles{position:absolute;inset:0;pointer-events:none;opacity:.5}.hero-content{position:relative;z-index:1;max-width:690px}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.19em;color:#a7f3d0;font-weight:700}.hero h1{font:800 clamp(25px,3vw,38px)/1.16 Manrope;margin:14px 0 12px;letter-spacing:-.04em}.hero p{color:#c9e9dc;font-size:13px;line-height:1.8;max-width:590px;margin:0}.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}.pill{font-size:10px;padding:8px 11px;border:1px solid #ffffff35;border-radius:30px;color:#e6fff3;background:#ffffff0c}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:34px 0 17px}.section-head h2{font:800 19px Manrope;margin:0;color:var(--forest);letter-spacing:-.03em}.section-head p{font-size:11px;color:var(--muted);margin:6px 0 0}.text-link{border:0;background:transparent;color:#07845c;font-size:11px;font-weight:700}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.stat{background:white;border:1px solid var(--line);border-radius:16px;padding:18px 19px;box-shadow:0 6px 20px #153e2c05}.stat-top{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:11px}.stat-icon{width:32px;height:32px;border-radius:10px;background:#e8faf1;color:#07845c;display:grid;place-items:center;font-size:15px}.stat strong{display:block;font:800 27px Manrope;color:var(--forest);margin:12px 0 3px}.stat small{color:#82928b;font-size:10px}.grid-main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,.8fr);gap:16px;margin-top:16px}.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:0 6px 20px #153e2c05}.panel-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.panel-title h3{font:800 14px Manrope;color:var(--forest);margin:0}.panel-title span{font-size:10px;color:var(--muted)}.report-list{display:grid;gap:10px}.report-row{border:1px solid #edf2ee;border-radius:12px;padding:12px;display:flex;align-items:center;gap:11px}.file-icon{width:37px;height:37px;border-radius:10px;background:#effaf4;display:grid;place-items:center;color:#07845c;font-size:16px}.report-info{flex:1;min-width:0}.report-info b{display:block;font-size:11px;color:#203a30}.report-info small{font-size:10px;color:#8a9992}.status{font-size:9px;font-weight:700;border-radius:30px;padding:6px 9px;white-space:nowrap}.status.done{background:#dcfce9;color:#087747}.status.missing{background:#fff2df;color:#a65c08}.upload-card{background:linear-gradient(145deg,#f0fbf5,#fff);border:1px solid #dcefe3;border-radius:15px;padding:17px}.upload-card p{font-size:11px;color:var(--muted);line-height:1.6}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:10px;font-weight:700;color:#52685e}.field input,.field select,.field textarea{width:100%;border:1px solid #dce7e0;border-radius:9px;padding:10px 11px;background:#fff;color:var(--ink);font-size:11px;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--emerald);box-shadow:0 0 0 3px #10b98118}.btn{border:0;border-radius:10px;padding:11px 15px;background:var(--emerald);color:#053c2c;font-weight:800;font-size:11px;transition:.2s}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px #10b98135}.btn:disabled{opacity:.55;cursor:wait;transform:none}.btn.full{width:100%}.btn.secondary{background:#e7f7ef;color:var(--forest)}.progress{height:8px;background:#edf3ef;border-radius:30px;overflow:hidden;margin:12px 0 8px}.progress span{display:block;height:100%;background:linear-gradient(90deg,#10b981,#047857);border-radius:30px;transition:width .5s}.progress-meta{display:flex;justify-content:space-between;font-size:10px;color:var(--muted)}.notice{display:none;padding:10px 12px;border-radius:9px;font-size:11px;margin-top:12px;line-height:1.5}.notice.show{display:block}.notice.ok{background:#e3f9ed;color:#087747}.notice.err{background:#fff0ed;color:#b33d2c}.table-wrap{overflow:auto}.staff-table{width:100%;border-collapse:collapse;min-width:530px}.staff-table th{text-align:left;color:#8a9992;font-size:9px;text-transform:uppercase;letter-spacing:.1em;padding:11px;border-bottom:1px solid var(--line)}.staff-table td{font-size:10px;padding:13px 11px;border-bottom:1px solid #f0f4f1}.staff-table tr:last-child td{border:0}.staff-name{font-weight:700;color:#264337}.staff-email{display:block;color:#93a199;font-size:9px;margin-top:3px}.status-text{font-weight:700;color:#07845c}.faq{display:grid;grid-template-columns:1fr 1fr;gap:12px}.faq details{background:white;border:1px solid var(--line);border-radius:12px;padding:15px}.faq summary{font-size:11px;font-weight:700;color:var(--forest);cursor:pointer}.faq details p{font-size:10px;color:var(--muted);line-height:1.7;margin:11px 0 0}.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.plan{background:white;border:1px solid var(--line);border-radius:15px;padding:18px}.plan.featured{border:1px solid #10b981;box-shadow:0 10px 30px #10b98115}.plan small{color:#07845c;font-size:9px;text-transform:uppercase;letter-spacing:.12em;font-weight:800}.plan h3{font:800 14px Manrope;color:var(--forest);margin:10px 0}.plan strong{font:800 22px Manrope;color:#123c2e}.plan p,.plan li{font-size:10px;color:var(--muted);line-height:1.7}.plan ul{padding-left:16px;margin-bottom:0}.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.contact-copy{background:#083e2f;color:white;border-radius:16px;padding:23px}.contact-copy h3{font:800 18px Manrope;margin:0 0 10px}.contact-copy p{font-size:11px;line-height:1.8;color:#c2e3d4}.contact-copy a{color:#a7f3d0;text-decoration:none}.footer{background:#062e24;color:#a9c9b9;padding:30px 42px;margin-top:25px}.footer-inner{max-width:1440px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer b{color:white;font:800 12px Manrope}.footer small{font-size:10px;line-height:1.8}.backtop{position:fixed;right:24px;bottom:22px;width:42px;height:42px;border:0;border-radius:13px;background:var(--forest);color:white;font-size:18px;box-shadow:var(--shadow);display:none;z-index:15}.backtop.show{display:block}.toast{position:fixed;right:20px;top:85px;z-index:50;background:#073e2e;color:white;padding:13px 17px;border-radius:12px;font-size:11px;box-shadow:var(--shadow);display:none}.toast.show{display:block}.loading{opacity:.6;pointer-events:none}.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}.reveal.visible{opacity:1;transform:none}.empty{font-size:11px;color:var(--muted);padding:15px;text-align:center}.mobile-overlay{display:none}
+    @media(max-width:1050px){.sidebar{width:225px}.main{margin-left:225px}.content{padding:28px 25px}.topbar{padding:0 25px}.stats{grid-template-columns:repeat(2,1fr)}.grid-main{grid-template-columns:1fr}.footer{padding:25px}}
+    @media(max-width:700px){.sidebar{transform:translateX(-100%);width:270px}.sidebar.open{transform:translateX(0)}.mobile-overlay.show{display:block;position:fixed;inset:0;background:#031c15a8;z-index:19}.main{margin-left:0}.topbar{height:62px;padding:0 16px}.hamburger{display:block}.crumb{display:none}.content{padding:20px 15px 40px}.hero{padding:28px 23px;min-height:245px;border-radius:18px}.hero h1{font-size:27px}.stats{gap:9px}.stat{padding:14px}.stat strong{font-size:23px}.section-head{margin-top:27px}.section-head h2{font-size:17px}.plans{grid-template-columns:1fr}.faq{grid-template-columns:1fr}.contact-grid{grid-template-columns:1fr}.footer{padding:24px 16px}.top-actions{gap:8px}.period{max-width:128px;padding:8px;font-size:10px}.user-chip span:last-child{display:none}.panel{padding:15px}.report-row{padding:10px}.status{font-size:8px}.footer-inner{display:grid}.user-chip{gap:6px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <div class="mobile-overlay" id="overlay" onclick="toggleMenu()"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-mark">K</div><div><strong>KISANDI NHS</strong><small>EMPLOYEE PORTAL</small></div></div>
+    <div class="nav-label">Workspace</div>
+    <nav class="nav">
+      <a class="active" href="#overview" onclick="closeMenu()"><span class="nav-icon">▦</span>Overview</a>
+      <a href="#upload" onclick="closeMenu()"><span class="nav-icon">⇧</span>Submit Reports</a>
+      <a href="#monitoring" onclick="closeMenu()"><span class="nav-icon">◷</span>Submission Monitor</a>
+      <a href="#employees" onclick="closeMenu()"><span class="nav-icon">♙</span>Employee Directory</a>
+      <a href="#requirements" onclick="closeMenu()"><span class="nav-icon">▤</span>Requirements</a>
+      <a href="#faq" onclick="closeMenu()"><span class="nav-icon">?</span>Help & FAQ</a>
+      <a href="#contact" onclick="closeMenu()"><span class="nav-icon">✉</span>Contact Admin</a>
+    </nav>
+    <div class="nav-label">School portal</div>
+    <nav class="nav"><a href="#about" onclick="closeMenu()"><span class="nav-icon">⌂</span>About KISANDI NHS</a></nav>
+    <div class="sidebar-bottom"><b>Monthly reporting made organized.</b><br>One trusted place for school reports, records, and monitoring.<br><br>© <span id="yearNow"></span> KISANDI NHS</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:13px"><button class="hamburger" onclick="toggleMenu()" aria-label="Open menu">☰</button><div class="crumb">Workspace / <b>Overview</b></div></div>
+      <div class="top-actions">
+        <select class="period" id="period" aria-label="Reporting period"></select>
+        <div class="user-chip"><div class="avatar" id="avatar">KN</div><span id="userName">Loading account…</span></div>
+      </div>
+    </header>
+
+    <div class="content" id="overview">
+      <section class="hero reveal">
+        <canvas class="particles" id="particles"></canvas>
+        <div class="hero-content">
+          <div class="eyebrow">KISANDI NATIONAL HIGH SCHOOL • EMPLOYEE WORKSPACE</div>
+          <h1>Good day. Let's keep<br>our reports on track.</h1>
+          <p>Submit your monthly school documents in one secure workspace. Your uploads are organized in Google Drive and reflected in the submission monitor automatically.</p>
+          <div class="hero-meta"><span class="pill">✦ Google Drive connected</span><span class="pill">◷ Monthly reporting</span><span class="pill" id="periodPill">Current reporting period</span></div>
+        </div>
+      </section>
+
+      <div class="section-head reveal"><div><h2>Monthly overview</h2><p>Your reporting progress at a glance.</p></div><button class="text-link" onclick="refreshAll()">↻ Refresh status</button></div>
+      <section class="stats reveal">
+        <div class="stat"><div class="stat-top">Required reports <span class="stat-icon">▤</span></div><strong class="counter" id="statTotal">4</strong><small>Documents expected from each employee</small></div>
+        <div class="stat"><div class="stat-top">Your submissions <span class="stat-icon">⇧</span></div><strong class="counter" id="statSubmitted">0</strong><small>Reports received for selected month</small></div>
+        <div class="stat"><div class="stat-top">Pending reports <span class="stat-icon">◷</span></div><strong class="counter" id="statPending">4</strong><small>Items still awaiting submission</small></div>
+        <div class="stat"><div class="stat-top">Completion <span class="stat-icon">✓</span></div><strong class="counter" id="statPercent">0%</strong><small>Your monthly submission progress</small></div>
+      </section>
+
+      <div class="grid-main">
+        <section class="panel reveal">
+          <div class="panel-title"><h3>Your monthly checklist</h3><span id="checklistPeriod">Loading…</span></div>
+          <div class="progress"><span id="myProgress" style="width:0%"></span></div>
+          <div class="progress-meta"><span id="progressText">0 of 4 reports submitted</span><span id="progressPercent">0%</span></div>
+          <div class="report-list" id="reportList" style="margin-top:16px"><div class="empty">Loading your checklist…</div></div>
+        </section>
+        <section class="panel reveal" id="upload">
+          <div class="panel-title"><h3>Upload a monthly report</h3><span>Secure submission</span></div>
+          <div class="upload-card">
+            <p>Select the report category and reporting month, then attach your file. A successful upload is saved to the school's Google Drive folder.</p>
+            <form id="uploadForm">
+              <div class="field"><label for="reportType">REPORT CATEGORY</label><select id="reportType" required><option value="">Select report type</option><option>Lesson Plan</option><option>Class Records</option><option>Coordinator's Report</option><option>Student Grades</option></select></div>
+              <div class="field"><label for="uploadPeriod">REPORTING PERIOD</label><select id="uploadPeriod" required></select></div>
+              <div class="field"><label for="reportFile">ATTACH FILE (PDF, DOCX, XLSX, PPTX, JPG, PNG)</label><input id="reportFile" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png" required></div>
+              <button class="btn full" id="uploadBtn" type="submit">⇧ Upload report to Google Drive</button>
+              <div class="notice" id="uploadNotice" role="status"></div>
+            </form>
+          </div>
+        </section>
+      </div>
+
+      <section id="monitoring" class="reveal">
+        <div class="section-head"><div><h2>School submission monitor</h2><p>Employee-level status for the selected reporting period. Available to signed-in portal users.</p></div><button class="text-link" onclick="loadMonitor()">↻ Update</button></div>
+        <div class="panel">
+          <div class="panel-title"><h3>Employee reporting status</h3><span id="monitorSummary">Loading…</span></div>
+          <div class="progress"><span id="schoolProgress" style="width:0%"></span></div>
+          <div class="progress-meta"><span id="schoolProgressText">Calculating school-wide progress…</span><span id="schoolPercent">0%</span></div>
+          <div class="table-wrap" style="margin-top:15px"><table class="staff-table"><thead><tr><th>Employee</th><th>Role</th><th>Submitted</th><th>Completion</th><th>Status</th></tr></thead><tbody id="staffRows"><tr><td colspan="5" class="empty">Loading employee records…</td></tr></tbody></table></div>
+          <p style="font-size:9px;color:#91a097;margin:14px 0 0">For privacy, the monitor shows submission status only. File access remains governed by your school's Google Drive permissions.</p>
+        </div>
+      </section>
+
+      <section id="employees" class="reveal">
+        <div class="section-head"><div><h2>Employee directory</h2><p>KISANDI National High School personnel registered in the reporting portal.</p></div></div>
+        <div class="panel">
+          <div class="panel-title"><h3>School personnel</h3><span id="employeeCount">Loading…</span></div>
+          <div class="table-wrap"><table class="staff-table"><thead><tr><th>Employee name</th><th>Designation / assignment</th></tr></thead><tbody id="employeeRows"><tr><td colspan="2" class="empty">Loading employee directory…</td></tr></tbody></table></div>
+        </div>
+      </section>
+
+      <section id="requirements" class="reveal">
+        <div class="section-head"><div><h2>Monthly reporting requirements</h2><p>Standard documents expected from every active employee.</p></div></div>
+        <div class="plans">
+          <article class="plan"><small>01 • Teaching</small><h3>Lesson Plan</h3><strong>Monthly</strong><p>Upload the required lesson plans for the reporting period using the approved school format.</p><ul><li>Readable and complete file</li><li>Correct reporting month</li><li>PDF or Office format</li></ul></article>
+          <article class="plan featured"><small>02 • Classroom</small><h3>Class Records</h3><strong>Monthly</strong><p>Submit updated class records and supporting classroom documentation as required.</p><ul><li>Updated class information</li><li>Correct reporting month</li><li>PDF or Office format</li></ul></article>
+          <article class="plan"><small>03 • Coordination</small><h3>Coordinator's Report</h3><strong>Monthly</strong><p>Coordinators submit their accomplishment and activity reports for the month.</p><ul><li>Relevant accomplishments</li><li>Supporting documentation</li><li>PDF or Office format</li></ul></article>
+        </div>
+        <div class="panel" style="margin-top:13px;display:flex;align-items:center;gap:14px"><div class="file-icon">▣</div><div><b style="font-size:12px;color:var(--forest)">Student Grades</b><p style="margin:4px 0 0;font-size:10px;color:var(--muted)">Submit the required grade records using the school's approved process. Treat student information as confidential and follow school data-protection policies.</p></div></div>
+      </section>
+
+      <section id="access" class="reveal">
+        <div class="section-head"><div><h2>Portal access & service</h2><p>Internal school reporting portal — not a paid employee subscription.</p></div></div>
+        <div class="plans">
+          <article class="plan"><small>Employee access</small><h3>Staff account</h3><strong>School-managed</strong><p>For authorized teachers and employees.</p><ul><li>Submit monthly reports</li><li>View personal checklist</li><li>See submission status</li></ul></article>
+          <article class="plan featured"><small>Coordination</small><h3>School monitoring</h3><strong>School-managed</strong><p>For authorized reporting coordinators and administrators.</p><ul><li>Review reporting completion</li><li>Follow up missing submissions</li><li>Maintain employee roster</li></ul></article>
+          <article class="plan"><small>Storage</small><h3>Google Drive</h3><strong>School-managed</strong><p>Storage and account limits depend on the school's Google Workspace or Drive plan.</p><ul><li>Organized monthly folders</li><li>Access controlled by Drive</li><li>Google Sheets submission log</li></ul></article>
+        </div>
+      </section>
+
+      <section id="faq" class="reveal">
+        <div class="section-head"><div><h2>Frequently asked questions</h2><p>Quick answers for common submission concerns.</p></div></div>
+        <div class="faq">
+          <details><summary>Where do my uploaded reports go?</summary><p>Files are saved in the configured school Google Drive folder, organized by reporting year and month, employee, and report category.</p></details>
+          <details><summary>How do I know if my report was received?</summary><p>After a successful upload, the portal confirms the submission and refreshes your monthly checklist. The school monitor also updates.</p></details>
+          <details><summary>Can I upload a replacement file?</summary><p>Yes. Upload the corrected file under the same report category. The submission log keeps a record of each upload. Follow your school's instructions if a previous version must be disregarded.</p></details>
+          <details><summary>Why can't I sign in?</summary><p>Use the Google account registered in the Employees sheet. If your account is not listed or your school domain is restricted, contact the portal administrator.</p></details>
+          <details><summary>What if my file is too large or unsupported?</summary><p>The portal accepts PDF, Word, Excel, PowerPoint, JPG, and PNG files up to 9 MB per upload. Export or compress the document if needed.</p></details>
+          <details><summary>Who can view student grades?</summary><p>Drive access should be restricted to authorized school personnel. Do not share grade files through public links or personal accounts.</p></details>
+        </div>
+      </section>
+
+      <section id="contact" class="reveal">
+        <div class="section-head"><div><h2>Need assistance?</h2><p>Send a message to the portal administrator.</p></div></div>
+        <div class="contact-grid">
+          <div class="contact-copy"><h3>We're here to help.</h3><p>For account access, incorrect employee details, upload errors, or reporting questions, send a message through this form. Your message will be recorded in the portal's Google Sheet.</p><p><b>KISANDI NATIONAL HIGH SCHOOL</b><br>Employee Monthly Reports Portal</p><p>Use your authorized school Google account when contacting the administrator.</p></div>
+          <div class="panel"><form id="contactForm"><div class="field"><label for="contactName">YOUR NAME</label><input id="contactName" required placeholder="Full name"></div><div class="field"><label for="contactSubject">SUBJECT</label><input id="contactSubject" required placeholder="How can we help?"></div><div class="field"><label for="contactMessage">MESSAGE</label><textarea id="contactMessage" rows="4" required minlength="10" placeholder="Describe your concern…"></textarea></div><button class="btn" id="contactBtn" type="submit">Send message →</button><div class="notice" id="contactNotice" role="status"></div></form></div>
+        </div>
+      </section>
+
+      <section id="about" class="reveal" style="padding-top:10px"><div class="section-head"><div><h2>About this portal</h2><p>A centralized reporting workspace for KISANDI NHS employees.</p></div></div><div class="panel"><p style="font-size:11px;line-height:1.9;color:var(--muted);margin:0">The KISANDI National High School Employee Monthly Reports Portal is designed to make recurring document submission more organized, trackable, and accessible. It connects the employee submission workflow with Google Drive storage and a Google Sheets record of submissions. The portal supports school reporting processes; official deadlines, document formats, and approval procedures remain subject to school administration.</p></div></section>
+    </div>
+
+    <footer class="footer"><div class="footer-inner"><div><b>KISANDI NATIONAL HIGH SCHOOL</b><br><small>Employee Monthly Reports Portal<br>Organized submissions. Clearer monitoring.</small></div><div><b>PORTAL LINKS</b><br><small><a href="#upload" style="color:inherit">Submit reports</a> · <a href="#monitoring" style="color:inherit">Monitor</a> · <a href="#faq" style="color:inherit">Help</a></small></div><div><b>DATA & ACCESS</b><br><small>School-managed Google Drive and Sheets.<br>Handle employee and student data responsibly.</small></div><div><small>© <span id="footerYear"></span> KISANDI NHS. Internal school use.</small></div></div></footer>
+  </main>
+</div>
+<button class="backtop" id="backtop" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+let bootstrap = null;
+let selectedMonth, selectedYear;
+const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+function callServer(method, ...args) {
+  return new Promise((resolve, reject) => {
+    if (!window.google || !google.script || !google.script.run) {
+      reject(new Error('This portal must be opened from its deployed Google Apps Script web app URL.'));
+      return;
+    }
+    google.script.run.withSuccessHandler(resolve).withFailureHandler(err => reject(new Error(err.message || String(err))))[method](...args);
+  });
+}
+function showNotice(id, message, ok=true) {
+  const el=$(id); el.textContent=message; el.className='notice show '+(ok?'ok':'err');
+}
+function toast(message) { const el=$('toast');el.textContent=message;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),3200); }
+function setBusy(button,busy,label) { button.disabled=busy;button.textContent=busy?'Please wait…':label; }
+function fillPeriods() {
+  const now=new Date(), options=[];
+  for(let i=0;i<18;i++){const d=new Date(now.getFullYear(),now.getMonth()-i,1);options.push({m:d.getMonth()+1,y:d.getFullYear(),label:monthNames[d.getMonth()]+' '+d.getFullYear()});}
+  ['period','uploadPeriod'].forEach(id=>{const el=$(id);el.innerHTML=options.map(o=>`<option value="${o.m}|${o.y}">${o.label}</option>`).join('');});
+  selectedMonth=now.getMonth()+1;selectedYear=now.getFullYear();
+}
+function periodChanged() {
+  const [m,y]=$('period').value.split('|').map(Number);selectedMonth=m;selectedYear=y;
+  $('uploadPeriod').value=$('period').value;
+  $('periodPill').textContent=monthNames[m-1]+' '+y;
+  loadMine();loadMonitor();
+}
+async function init() {
+  fillPeriods();$('yearNow').textContent=new Date().getFullYear();$('footerYear').textContent=new Date().getFullYear();
+  $('period').addEventListener('change',periodChanged);
+  $('uploadPeriod').value=$('period').value;
+  try {
+    bootstrap=await callServer('getBootstrap');
+    $('userName').textContent=bootstrap.name;$('avatar').textContent=bootstrap.name.split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase();
+    $('periodPill').textContent=bootstrap.monthLabel;
+    await loadMine();await loadMonitor();await loadEmployeeDirectory();
+  } catch(err) {
+    $('userName').textContent='Account not verified';
+    $('reportList').innerHTML=`<div class="empty">${escapeHtml(err.message)}</div>`;
+    $('staffRows').innerHTML=`<tr><td colspan="5" class="empty">${escapeHtml(err.message)}</td></tr>`;
+    toast('Account setup required. See deployment guide.');
+  }
+  observeReveal();drawParticles();
+}
+async function loadMine() {
+  try {
+    const me=await callServer('getMyStatus',selectedMonth,selectedYear);
+    const submitted=me.submitted,total=me.total,pct=Math.round(submitted/total*100);
+    $('statTotal').textContent=total;$('statSubmitted').textContent=submitted;$('statPending').textContent=total-submitted;$('statPercent').textContent=pct+'%';
+    $('checklistPeriod').textContent=data.monthLabel;
+    $('myProgress').style.width=pct+'%';$('progressText').textContent=submitted+' of '+total+' reports submitted';$('progressPercent').textContent=pct+'%';
+    const rows=me.reports;
+    $('reportList').innerHTML=rows.map(r=>`<div class="report-row"><div class="file-icon">${r.submitted?'✓':'▤'}</div><div class="report-info"><b>${escapeHtml(r.type)}</b><small>${r.submitted?'Received for '+data.monthLabel:'Awaiting submission'}</small></div><span class="status ${r.submitted?'done':'missing'}">${r.submitted?'Submitted':'Missing'}</span></div>`).join('');
+  } catch(err){toast(err.message);}
+}
+async function loadEmployeeDirectory() {
+  try {
+    const people = await callServer('getEmployeeDirectory');
+    $('employeeCount').textContent = people.length + ' registered personnel';
+    $('employeeRows').innerHTML = people.length ? people.map(p => `<tr><td><span class="staff-name">${escapeHtml(p.name)}</span></td><td>${escapeHtml(p.role)}</td></tr>`).join('') : '<tr><td colspan="2" class="empty">No employees registered yet.</td></tr>';
+  } catch(err) {
+    $('employeeRows').innerHTML = `<tr><td colspan="2" class="empty">${escapeHtml(err.message)}</td></tr>`;
+  }
+}
+async function loadMonitor() {
+  try {
+    const data=await callServer('getDashboardData',selectedMonth,selectedYear);
+    $('monitorSummary').textContent=data.totalEmployees+' employees';
+    $('schoolProgress').style.width=data.completion+'%';$('schoolProgressText').textContent=data.totalSubmitted+' of '+data.totalExpected+' expected reports received';$('schoolPercent').textContent=data.completion+'%';
+    $('staffRows').innerHTML=data.staff.length?data.staff.map(s=>`<tr><td><span class="staff-name">${escapeHtml(s.name)}</span><span class="staff-email">${escapeHtml(s.email)}</span></td><td>${escapeHtml(s.role)}</td><td>${s.submitted} / ${s.total}</td><td><div class="progress" style="width:95px;margin:0"><span style="width:${Math.round(s.submitted/s.total*100)}%"></span></div></td><td><span class="status ${s.status==='Complete'?'done':'missing'}">${s.status}</span></td></tr>`).join(''):'<tr><td colspan="5" class="empty">No active employees found. Add employees to the Employees sheet.</td></tr>';
+  } catch(err){$('monitorSummary').textContent='Administrator access';$('schoolProgress').style.width='0%';$('schoolProgressText').textContent='School-wide monitoring is restricted.';$('schoolPercent').textContent='—';$('staffRows').innerHTML=`<tr><td colspan="5" class="empty">${escapeHtml(err.message)}</td></tr>`;}
+}
+async function refreshAll(){await loadMine();await loadMonitor();await loadEmployeeDirectory();toast('Submission status refreshed.');}
+$('uploadForm').addEventListener('submit',async e=>{
+  e.preventDefault();const file=$('reportFile').files[0],type=$('reportType').value,[month,year]=$('uploadPeriod').value.split('|').map(Number),btn=$('uploadBtn');
+  if(!file||!type){showNotice('uploadNotice','Select a report category and file.',false);return;}
+  if(file.size>9*1024*1024){showNotice('uploadNotice','File exceeds the 9 MB limit.',false);return;}
+  const allowed=['application/pdf','application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document','application/vnd.ms-excel','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet','application/vnd.ms-powerpoint','application/vnd.openxmlformats-officedocument.presentationml.presentation','image/jpeg','image/png'];
+  if(!allowed.includes(file.type)){showNotice('uploadNotice','Unsupported file type. Please select PDF, Office, JPG, or PNG.',false);return;}
+  setBusy(btn,true,'⇧ Upload report to Google Drive');
+  try{
+    const base64=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result.split(',')[1]);reader.onerror=reject;reader.readAsDataURL(file);});
+    const result=await callServer('uploadReport',{reportType:type,month,year,fileName:file.name,mimeType:file.type,base64});
+    showNotice('uploadNotice',result.message+' File: '+result.fileName,true);$('uploadForm').reset();$('uploadPeriod').value=$('period').value;await loadMine();await loadMonitor();toast('Report successfully recorded.');
+  }catch(err){showNotice('uploadNotice',err.message,false);}
+  finally{setBusy(btn,false,'⇧ Upload report to Google Drive');}
+});
+$('contactForm').addEventListener('submit',async e=>{
+  e.preventDefault();const btn=$('contactBtn');setBusy(btn,true,'Send message →');
+  try{const result=await callServer('submitContact',{name:$('contactName').value,subject:$('contactSubject').value,message:$('contactMessage').value});showNotice('contactNotice',result.message,true);$('contactForm').reset();}
+  catch(err){showNotice('contactNotice',err.message,false);}
+  finally{setBusy(btn,false,'Send message →');}
+});
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function toggleMenu(){$('sidebar').classList.toggle('open');$('overlay').classList.toggle('show');}
+function closeMenu(){$('sidebar').classList.remove('open');$('overlay').classList.remove('show');}
+window.addEventListener('scroll',()=>{$('backtop').classList.toggle('show',window.scrollY>500);});
+function observeReveal(){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target);}}),{threshold:.08});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));}
+function drawParticles(){
+ const canvas=$('particles'),ctx=canvas.getContext('2d');let w,h,pts=[];
+ function resize(){w=canvas.width=canvas.offsetWidth*devicePixelRatio;h=canvas.height=canvas.offsetHeight*devicePixelRatio;pts=Array.from({length:48},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2+0.5,v:Math.random()*.25+.08}));}
+ function frame(){ctx.clearRect(0,0,w,h);pts.forEach((p,i)=>{p.y-=p.v;if(p.y<0)p.y=h;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(209,250,229,.55)';ctx.fill();for(let j=i+1;j<pts.length;j++){const q=pts[j],dx=p.x-q.x,dy=p.y-q.y,d=Math.hypot(dx,dy);if(d<100*devicePixelRatio){ctx.strokeStyle=`rgba(167,243,208,${.09*(1-d/(100*devicePixelRatio))})`;ctx.lineWidth=devicePixelRatio;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();}}});requestAnimationFrame(frame);}
+ resize();window.addEventListener('resize',resize);frame();
+}
+init();
+</script>
+</body>
+</html>
