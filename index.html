@@ -204,21 +204,10 @@ async function init() {
   $('period').addEventListener('change',periodChanged);
   $('uploadPeriod').value=$('period').value;
 }
-async function verifyLogin() {
-  const btn=$('loginBtn'), error=$('loginError');
-  error.style.display='none';btn.disabled=true;btn.textContent='Verifying school account…';
-  try {
-    bootstrap=await callServer('getBootstrap');
-    $('userName').textContent=bootstrap.name;
-    $('avatar').textContent=bootstrap.name.split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase();
-    $('periodPill').textContent=bootstrap.monthLabel;
-    $('loginGate').style.display='none';$('portalApp').style.display='block';
-    await loadMine();await loadMonitor();await loadEmployeeDirectory();
-    observeReveal();drawParticles();
-  } catch(err) {
-    error.textContent=err.message+' If you need access, contact the portal administrator.';
-    error.style.display='block';
-  } finally {btn.disabled=false;btn.textContent='Verify my Google account →';}
+function verifyLogin() {
+  const btn=$('loginBtn');
+  btn.disabled=true;btn.textContent='Opening secure Google portal…';
+  window.location.assign('https://script.google.com/a/macros/deped.gov.ph/s/AKfycbxbROc5xN0kSEUfILPuhd85weypmIrgeh_01H3NzDCQI29qBns4j1APKtOwls_yyVh8/exec');
 }
 
 async function loadMine() {
